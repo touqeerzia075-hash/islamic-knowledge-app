@@ -1,0 +1,121 @@
+body {
+    background: linear-gradient(rgba(240, 248, 255, 0.95), rgba(230, 247, 238, 0.95)),
+                url('https://png.pngtree.com/thumb_back/fh260/background/20220827/pngtree-green-islamic-background-image_1458639.jpg') center/cover no-repeat fixed;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.category-btn {
+    height: 140px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    transition: all 0.4s ease;
+    border-width: 2px;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background-color: #d4edda !important;
+    border-color: #28a745 !important;
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(40, 167, 69, 0.3);
+}
+
+#start-quiz-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.option {
+    padding: 18px 20px;
+    font-size: 1.15rem;
+    text-align: left;
+    border-radius: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.option:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.option.correct {
+    background-color: #d4edda !important;
+    border-color: #28a745 !important;
+    color: #155724;
+    animation: correctPulse 0.6s ease;
+}
+
+.option.wrong {
+    background-color: #f8d7da !important;
+    border-color: #dc3545 !important;
+    color: #721c24;
+    animation: wrongShake 0.5s ease;
+}
+
+@keyframes correctPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes wrongShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.transition-fade {
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+
+.transition-fade.fade-out {
+    opacity: 0;
+}
+
+.fade-alert {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+}
+
+.fade-alert.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.progress-bar {
+    transition: width 0.8s ease;
+}
+
+.card {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Phase 5 Polish */
+#high-score-section {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+#new-record-badge {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* Welcome high score list */
+.high-scores-list .row {
+    border-bottom: 1px dashed rgba(0,0,0,0.12);
+    padding: 10px 0;
+}
+.high-scores-list .row:last-child {
+    border-bottom: none;
+}

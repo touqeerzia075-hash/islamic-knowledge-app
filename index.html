@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive quiz app to test Islamic knowledge on Pillars of Islam, Prophets, and the Holy Quran.">
+    <meta name="keywords" content="Islamic Quiz, Pillars of Islam, Prophets, Quran, Muslim Learning">
+    <meta name="author" content="Student Project">
+    <title>Islamic Knowledge Quiz</title>
+
+    <!-- Local Favicon (download and place in images/) -->
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="#">
+                <i class="fas fa-book-quran me-2"></i>Islamic Knowledge Quiz
+            </a>
+        </div>
+    </nav>
+
+    <!-- Welcome Screen -->
+    <div class="container mt-5" id="welcome-screen">
+        <div class="text-center mb-5">
+            <h1 class="display-4 text-success fw-bold">Welcome to Islamic Knowledge Quiz</h1>
+            <p class="lead text-muted">Test and strengthen your understanding of Islamic teachings!</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8">
+                <h3 class="text-center mb-4">Select a Category</h3>
+
+                <div id="welcome-alert" class="alert alert-warning d-none" role="alert"></div>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <button class="btn btn-outline-success btn-lg w-100 category-btn h-100 py-4" data-category="pillars" type="button">
+                            <i class="fas fa-mosque fs-3 mb-2"></i><br>
+                            Pillars of Islam
+                        </button>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <button class="btn btn-outline-success btn-lg w-100 category-btn h-100 py-4" data-category="prophets" type="button">
+                            <i class="fas fa-user-tie fs-3 mb-2"></i><br>
+                            Prophets in Islam
+                        </button>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <button class="btn btn-outline-success btn-lg w-100 category-btn h-100 py-4" data-category="quran" type="button">
+                            <i class="fas fa-book-open fs-3 mb-2"></i><br>
+                            The Holy Quran
+                        </button>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5 d-grid d-sm-flex justify-content-center gap-2">
+                    <button class="btn btn-success btn-lg px-5 shadow" id="start-quiz-btn" disabled type="button">
+                        <i class="fas fa-play me-2"></i>Start Quiz
+                    </button>
+                    <button class="btn btn-outline-light btn-lg px-5 shadow border" id="clear-scores-btn" type="button">
+                        <i class="fas fa-eraser me-2"></i>Clear High Scores
+                    </button>
+                </div>
+
+                <!-- High Scores (Welcome) -->
+                <div class="card shadow-sm border-0 rounded-4 mt-4">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <h5 class="mb-0 text-success fw-bold">
+                                <i class="fas fa-chart-line me-2"></i>High Scores (Saved)
+                            </h5>
+                            <span class="badge bg-secondary">Stored in localStorage</span>
+                        </div>
+                        <hr class="my-3">
+                        <div id="high-scores-list" class="high-scores-list">
+                            <!-- Filled by JS -->
+                        </div>
+                        <p class="text-muted small mb-0 mt-3">
+                            If your browser blocks storage, scores won’t save. Humans love privacy until they want features.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div class="container mt-5 d-none" id="quiz-screen">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-success text-white py-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <h3 class="mb-1">Islamic Knowledge Quiz</h3>
+                        <p class="mb-0 fs-6">Category: <strong id="selected-category-display"></strong></p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button id="quit-btn" class="btn btn-outline-light btn-sm" type="button" title="Quit quiz">
+                            <i class="fas fa-xmark me-1"></i>Quit
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+                <!-- Progress -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                        <span class="fw-bold">Question <span id="question-number">1</span> of <span id="total-questions">0</span></span>
+                        <span class="fw-bold text-primary">Score: <span id="current-score">0</span></span>
+                    </div>
+                    <div class="progress" style="height: 12px;">
+                        <div id="progress-bar" class="progress-bar bg-success progress-bar-striped" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Timer -->
+                <div class="mb-4 text-center">
+                    <span class="badge bg-warning fs-6">Time Left: <span id="timer">--</span> seconds</span>
+                </div>
+
+                <!-- Question Content -->
+                <div id="question-container" class="transition-fade">
+                    <h4 id="question" class="mb-4 text-center text-md-start"></h4>
+                    <div id="options" class="d-grid gap-3 mb-4"></div>
+
+                    <div id="explanation" class="alert fade-alert d-none mt-4" role="alert">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <span id="explanation-text"></span>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button id="next-btn" class="btn btn-success btn-lg px-5 shadow d-none" type="button">
+                        <i class="fas fa-arrow-right me-2"></i><span id="next-btn-label">Next Question</span>
+                    </button>
+                </div>
+
+                <!-- Results Screen -->
+                <div id="result" class="text-center mt-5 d-none">
+                    <div class="mb-5">
+                        <i class="fas fa-trophy fs-1 text-warning mb-3"></i>
+                        <h2 class="display-5 text-success mb-3">Quiz Complete!</h2>
+
+                        <div class="my-4">
+                            <p class="display-6 mb-1">Your Score</p>
+                            <p class="display-3 fw-bold text-success" id="final-score">0 / 0</p>
+                            <p class="fs-4 text-muted" id="percentage"></p>
+                            <p class="fs-4">Correct: <span id="correct-count"></span> | Incorrect: <span id="incorrect-count"></span></p>
+                        </div>
+
+                        <div class="mt-4 p-4 bg-light rounded-3 shadow-sm" id="high-score-section">
+                            <p class="fs-5 mb-2">High Score for this Category</p>
+                            <p class="display-5 fw-bold text-primary" id="high-score-display">0</p>
+                            <span id="new-record-badge" class="badge bg-danger fs-6 d-none">NEW RECORD! 🎉</span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid d-md-flex justify-content-md-center gap-3 mt-5">
+                        <button id="retry-btn" class="btn btn-success btn-lg px-5 shadow" type="button">
+                            <i class="fas fa-redo me-2"></i>Retry Quiz
+                        </button>
+                        <button id="new-category-btn" class="btn btn-outline-success btn-lg px-5 shadow" type="button">
+                            <i class="fas fa-list me-2"></i>New Category
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz error area -->
+                <div id="quiz-alert" class="alert alert-warning mt-4 d-none" role="alert"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
